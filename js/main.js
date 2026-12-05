@@ -122,7 +122,7 @@
   const thumb = (p, sizes, eager) => {
     const m = MEDIA(p.id); if (!m) return `<span class="glyph" aria-hidden="true">${esc(p.n[0])}</span>`;
     const u = w => `${m.d}thumb-${w}.webp ${w}w`;
-    return `<img class="pmedia" src="${m.d}thumb-900.webp" srcset="${u(600)}, ${u(900)}, ${u(1200)}" sizes="${sizes}" width="1200" height="600" alt="${esc(p.n)} preview" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    return `<img class="pmedia" src="${m.d}thumb-900.webp" srcset="${u(600)}, ${u(900)}, ${u(1200)}" sizes="${sizes}" width="1200" height="600" alt="${esc(p.alt || p.n + ' preview')}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   };
   const picon = (p, c = "picon") => MEDIA(p.id) ? `<img class="${c}" src="${MEDIA(p.id).d}icon.png" width="48" height="48" alt="" aria-hidden="true" decoding="async">` : "";
 
@@ -232,7 +232,7 @@
           <aside class="daside" aria-label="Project details">
             <div><h4>Platform</h4><span class="chip">${platTag(p)}</span></div>
             <div><h4>Technologies</h4><div class="chips">${p.t.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div></div>
-            ${p.l.length ? `<div><h4>Links</h4><div class="links">${p.l.map((x, i) => `<a class="btn sm${i ? "" : " pri"}" href="${esc(x[1])}" target="_blank" rel="noopener">${lk(x)}${esc(x[0])}<span class="sr"> (opens in a new tab)</span></a>`).join("")}</div></div>` : `<div><h4>Links</h4><p class="mu" style="font-size:var(--fs-sm)">No public links for this project.</p></div>`}
+            ${p.l.length ? `<div><h4>Links</h4><div class="links">${p.l.map((x, i) => `<a class="btn sm${i ? "" : " pri"}" href="${esc(x[1])}" target="_blank" rel="noopener">${lk(x)}${esc(x[0])}<span class="sr"> for ${esc(p.n)} (opens in a new tab)</span></a>`).join("")}</div></div>` : `<div><h4>Links</h4><p class="mu" style="font-size:var(--fs-sm)">No public links for this project.</p></div>`}
           </aside>
         </div>
       </div>`;

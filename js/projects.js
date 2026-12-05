@@ -34,9 +34,10 @@ window.FACTS = {
 window.ALL_PROJECTS = [
   {
     id: "meteredo", n: "Meteredo", ft: true, plat: "android", form: "phone",
-    c: ["mobile", "personal"], cat: "Mobile app · Personal product", ac: "#06D6F0",
+    c: ["mobile", "personal"], cat: "Electricity meter tracker · Android app", ac: "#06D6F0",
+    alt: "Meteredo electricity meter tracker: promotional banner showing the app dashboard with monthly usage, a smart meter and the Add Meter, Add Reading and View Bills actions",
     st: "Published on Google Play", role: "Founder and developer",
-    d: "Smart electricity meter and reading management for everyday life.",
+    d: "Electricity meter tracker for Android. Record readings, see units used since the last entry, keep bills in one place and share meters with family.",
     t: ["Flutter", "Dart", "Firebase", "Firestore", "Cloud Functions", "Cloudinary", "Google Generative AI"],
     why: "Electricity bills arrive late and say little about when or how power was used. Notebooks and spreadsheets get lost, households with several meters have no single view, and family members have no shared tool.",
     sol: "Meteredo lets you record readings on demand, calculates units used since the last entry, and keeps every meter, reading and bill in one cloud-synced place. A camera can read the meter digits with AI, and you always confirm the value before it is saved.",
@@ -47,9 +48,10 @@ window.ALL_PROJECTS = [
 
   {
     id: "hairalize", n: "Hairalize", ft: true, plat: "private", form: "phone",
-    c: ["ai", "personal"], cat: "AI · Healthcare · Final year project", ac: "#EC4899",
+    c: ["ai", "personal"], cat: "AI alopecia detection · Final year project", ac: "#EC4899",
+    alt: "Hairalize AI alopecia detection system: promotional banner showing AI scalp analysis with an alopecia risk level, doctor and patient portals and appointment booking",
     st: "Award winner, 2026", role: "Co-founder and development team member",
-    d: "AI-powered alopecia detection and stage classification for preliminary hair-loss screening.",
+    d: "AI-powered alopecia detection and stage classification for preliminary hair-loss screening, with patient and doctor portals and appointment booking.",
     t: ["AI / image classification", "Mobile app", "Multilingual UI"],
     why: "Preliminary hair-loss screening is hard to reach for many people.",
     sol: "Hairalize classifies the stage of alopecia from an image and presents the result as a personalised report, so people can understand where they stand before seeing a doctor.",
