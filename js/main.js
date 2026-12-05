@@ -21,7 +21,7 @@
     document.body.classList.add("theme-anim");
     const next = effTheme() === "dark" ? "light" : "dark";
     R.dataset.theme = next;
-    try { localStorage.setItem("th", next); } catch (e) {}
+    try { localStorage.setItem("th", next); } catch (e) { }
     metaTheme();
     setTimeout(() => document.body.classList.remove("theme-anim"), 450);
   }
@@ -103,7 +103,8 @@
       [count("games"), "", "Games", "var(--a)"],
       [yrs, "+", "Years at VirtueNetz", "var(--g)"],
       [awards, "", "Awards in 2026", "var(--k)"]
-    ];
+    ].filter(s => s[0] > 0); // a zero tile (e.g. Games while those projects are hidden) is skipped
+    $("#stats").style.setProperty("--n", S.length);
     $("#stats").innerHTML = S.map(s => `<div class="stat" style="--ac:${s[3]}"><div class="num" data-to="${s[0]}" data-suf="${s[1]}">${RM ? s[0] + s[1] : 0}</div><div class="lb">${s[2]}</div></div>`).join("");
     if (RM) return;
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -138,7 +139,8 @@
       </div>
     </button>`).join("");
 
-  $("#filters").innerHTML = F.map(f => `<button class="f${f[0] === "all" ? " on" : ""}" type="button" data-k="${f[0]}" aria-pressed="${f[0] === "all"}">${esc(f[1])}<small>${count(f[0])}</small></button>`).join("");
+  /* filters with no visible project (e.g. Games while those projects are hidden) are left out */
+  $("#filters").innerHTML = F.filter(f => f[0] === "all" || count(f[0]) > 0).map(f => `<button class="f${f[0] === "all" ? " on" : ""}" type="button" data-k="${f[0]}" aria-pressed="${f[0] === "all"}">${esc(f[1])}<small>${count(f[0])}</small></button>`).join("");
 
   $("#pg").innerHTML = P.map((p, i) => `
     <button class="card pc spot tilt" type="button" data-open="${p.id}" data-id="${p.id}" style="--ac:${p.ac}" aria-label="Open case study: ${esc(p.n)}">
@@ -257,8 +259,10 @@
       const accent = PALETTE[i % PALETTE.length];
       return `<article class="card skc spot rv" style="--ac:${accent};--i:${i % 3}">
         <h3><span class="ico">${icon(s[3], "i sm")}</span>${esc(s[0])}</h3><p class="note">${esc(s[2])}</p>
-        <div class="tiles">${s[1].map(n => { const u = used(n); const tip = u.length ? "Used in " + u.join(", ") : "Listed on my LinkedIn profile"; idx++;
-          return `<span class="tile" tabindex="0" style="--tc:${TECH[n] ? TECH[n][1] : accent}" aria-label="${esc(n)}. ${esc(tip)}">${tech(n, 22, idx)}${esc(n)}<span class="tip" role="tooltip" aria-hidden="true">${esc(tip)}</span></span>`; }).join("")}</div>
+        <div class="tiles">${s[1].map(n => {
+        const u = used(n); const tip = u.length ? "Used in " + u.join(", ") : "Listed on my LinkedIn profile"; idx++;
+        return `<span class="tile" tabindex="0" style="--tc:${TECH[n] ? TECH[n][1] : accent}" aria-label="${esc(n)}. ${esc(tip)}">${tech(n, 22, idx)}${esc(n)}<span class="tip" role="tooltip" aria-hidden="true">${esc(tip)}</span></span>`;
+      }).join("")}</div>
       </article>`;
     }).join("");
   })();
