@@ -36,3 +36,9 @@ Open `index.html`, or run `python3 -m http.server` in this folder and visit http
 - `sitemap.xml` and `robots.txt` live in the root (served at `/sitemap.xml` and `/robots.txt`). Update the `<lastmod>` date in `sitemap.xml` when the page content changes.
 - Canonical URL, Open Graph, Twitter Card and JSON-LD are in the `<head>` of `index.html`, all using `https://mubashirsikander.com/`.
 - **Which projects are shown:** `window.VISIBLE_PROJECT_IDS` in `js/projects.js`. `ALL_PROJECTS` keeps every project; `window.P` (what the site renders) is the filtered list. To show a hidden project again, add its id (`shards`, `unitedceres`, `technician`, `nkcc`) to that list.
+
+## Social preview, structured data and analytics
+- **Social card:** `assets/social-preview.jpg` (1200x630) is used for Open Graph and Twitter `summary_large_image`. Replace the file, keeping the name and size, to change it.
+- **Structured data:** JSON-LD in `index.html` holds `WebSite`, `ProfilePage` and `Person`. `dateModified` is deliberately not set on the `ProfilePage`: this is a build-free site with no reliable automatic timestamp, and a hand-edited date goes stale. If you add one later, it must be a full ISO 8601 date-time with timezone, e.g. `2026-12-06T14:30:00+05:00`, and match the real change.
+- **Sitemap:** set `<lastmod>` in `sitemap.xml` to the date you actually deploy content changes (date-only is valid there).
+- **Google Analytics 4 (not installed):** no Measurement ID exists yet, so no tracking script is included. When you have a real ID (`G-XXXXXXXXXX`), paste Google's tag snippet into the `<head>` of `index.html`, just above `<link rel="stylesheet" href="css/styles.css">`. Mention analytics in a privacy note if you serve visitors in regions that require consent.
