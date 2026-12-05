@@ -1,0 +1,5 @@
+# Public portfolio: all pages and assets (CSS, JS, images) may be crawled.
+User-agent: *
+Allow: /
+
+Sitemap: https://mubashirsikander.com/sitemap.xml

@@ -31,7 +31,7 @@ window.FACTS = {
    ft  : featured on the premium showcase
    l   : links as [label, url]
    plat: "android" | "ios" | "both" | "private" — drives the "live on stores" stat */
-window.P = [
+window.ALL_PROJECTS = [
   {
     id: "meteredo", n: "Meteredo", ft: true, plat: "android", form: "phone",
     c: ["mobile", "personal"], cat: "Mobile app · Personal product", ac: "#06D6F0",
@@ -110,6 +110,16 @@ window.P = [
     note: "I designed and built the responsive Flutter interfaces for the Employee, Supervisor and HR modules, implemented voice recording with waveform visualisation, pause and resume, playback and recording controls, and fixed UI and functional issues found during QA. Backend integration was handled by another developer at VirtueNetz. Delivered privately to the client, so there are no store listings and the source is private."
   }
 ];
+
+/* Project visibility -----------------------------------------------------
+   ALL_PROJECTS above keeps every project (data, media in PM, links) intact.
+   Only the ids listed here are shown on the site. main.js reads window.P, so
+   the cards, case studies, filters, stats, footer list and skill tooltips all
+   follow this list.
+   To show a hidden project again, add its id here (order = display order is
+   the order in ALL_PROJECTS). Hidden ids: shards, unitedceres, technician, nkcc. */
+window.VISIBLE_PROJECT_IDS = ["meteredo", "hairalize"];
+window.P = window.ALL_PROJECTS.filter(p => window.VISIBLE_PROJECT_IDS.includes(p.id));
 
 /* Filter labels (keys match project categories) */
 window.F = [["all", "All"], ["mobile", "Mobile Apps"], ["games", "Games"], ["ai", "AI"], ["pro", "Professional"], ["personal", "Personal"]];

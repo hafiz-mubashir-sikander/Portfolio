@@ -31,3 +31,8 @@ Open `index.html`, or run `python3 -m http.server` in this folder and visit http
 - **New project:** add it to `P`, add a matching `PM` entry, and export a 2:1 thumbnail (1200x600 plus 900 and 600 wide) and a square icon. A project without a `PM` entry falls back to the letter tile.
 - Technology icons load from the Devicon CDN (pinned version); each tile falls back to a monogram if offline.
 - Fonts (Inter, Space Grotesk) load from Google Fonts with `display=swap`.
+
+## SEO and project visibility
+- `sitemap.xml` and `robots.txt` live in the root (served at `/sitemap.xml` and `/robots.txt`). Update the `<lastmod>` date in `sitemap.xml` when the page content changes.
+- Canonical URL, Open Graph, Twitter Card and JSON-LD are in the `<head>` of `index.html`, all using `https://mubashirsikander.com/`.
+- **Which projects are shown:** `window.VISIBLE_PROJECT_IDS` in `js/projects.js`. `ALL_PROJECTS` keeps every project; `window.P` (what the site renders) is the filtered list. To show a hidden project again, add its id (`shards`, `unitedceres`, `technician`, `nkcc`) to that list.
