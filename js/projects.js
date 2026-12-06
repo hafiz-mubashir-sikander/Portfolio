@@ -1,21 +1,21 @@
 /* ==========================================================================
    Portfolio data — single source of truth.
-   Edit these arrays to change content. Every count, filter and stat on the
-   site is derived from them (nothing is hard-coded elsewhere).
+   Run node scripts/render-projects.cjs after editing project or contact links.
    ========================================================================== */
 
 /* Contact configuration ---------------------------------------------------
-   FORM_ENDPOINT : paste your Formspree URL, e.g. https://formspree.io/f/xxxxxxxx
-                   While empty, the form never pretends to send; it points
-                   visitors to LinkedIn instead.
-   CONTACT_EMAIL : optional public email. While empty, the "copy email" actions
-                   are hidden automatically.                                  */
+   FORM_ENDPOINT: optional Formspree endpoint. The form is shown only when set.
+   CONTACT_EMAIL: public address used to generate the contact and footer links.
+   CONTACT_PHONE: public number with its country code. Leave blank to omit it.
+   LINKS.fiverr: exact public Fiverr URL. Leave blank to omit both links.    */
 window.FORM_ENDPOINT = "";
-window.CONTACT_EMAIL = "";
+window.CONTACT_EMAIL = "hello@mubashirsikander.com";
+window.CONTACT_PHONE = "+92 3252268373";
 
 window.LINKS = {
-  linkedin: "https://www.linkedin.com/in/hafiz-mubashir-sikander",
-  github: "https://github.com/hafiz-mubashir-sikander"
+  linkedin: "https://www.linkedin.com/in/hafiz-mubashir-sikander/",
+  github: "https://github.com/hafiz-mubashir-sikander",
+  fiverr: "https://www.fiverr.com/users/hf_mubashir"
 };
 
 /* Facts used for calculated values (verified from LinkedIn) */
@@ -28,13 +28,12 @@ window.FACTS = {
 
 /* Projects ---------------------------------------------------------------
    c   : categories (mobile | games | ai | pro | personal)
-   ft  : featured on the premium showcase
    l   : links as [label, url]
    plat: "android" | "ios" | "both" | "private" — drives the "live on stores" stat */
 window.ALL_PROJECTS = [
   {
-    id: "meteredo", n: "Meteredo", ft: true, plat: "android", form: "phone",
-    c: ["mobile", "personal"], cat: "Electricity meter tracker · Android app", ac: "#06D6F0",
+    id: "meteredo", n: "Meteredo", plat: "android", form: "phone",
+    c: ["mobile", "personal"], cat: "Electricity meter tracker · Android app", ac: "var(--c)",
     alt: "Meteredo electricity meter tracker: promotional banner showing the app dashboard with monthly usage, a smart meter and the Add Meter, Add Reading and View Bills actions",
     st: "Published on Google Play", role: "Founder and developer",
     d: "Electricity meter tracker for Android. Record readings, see units used since the last entry, keep bills in one place and share meters with family.",
@@ -43,39 +42,88 @@ window.ALL_PROJECTS = [
     sol: "Meteredo lets you record readings on demand, calculates units used since the last entry, and keeps every meter, reading and bill in one cloud-synced place. A camera can read the meter digits with AI, and you always confirm the value before it is saved.",
     f: ["Multiple meters per account, with photos and billing details", "Manual or AI-assisted camera readings, reviewed before saving", "Bill records with due date, payment status and photos", "Family groups joined by invite code, synced in real time", "Google sign-in, email login and biometric unlock", "Push notifications; English and Roman Urdu"],
     l: [["Google Play", "https://play.google.com/store/apps/details?id=com.meteredo.app"], ["Website", "https://meteredo-app.web.app"], ["Intro video", "https://youtu.be/3_w6V1lkulQ"], ["Privacy policy", "https://meteredo-app.web.app/privacy-policy.html"], ["GitHub docs", "https://github.com/hafiz-mubashir-sikander/meteredo-app"]],
-    note: "Android only for now. The app source is private."
+    note: "Android only for now. The app source is private.",
+    caseStudy: {
+      title: "Meteredo | Android Electricity Meter Tracker",
+      description: "See how Hafiz Mubashir Sikander built Meteredo in Flutter to help households record electricity meter readings, track usage and organise bills.",
+      service: ["Firebase and API integration services", "#firebase-api-integration"],
+      overview: [
+        "I built Meteredo for households that want to check electricity usage between bills. It brings meter readings, bill records and shared family meters into one Android app.",
+        "As founder and developer, I built the app in Flutter. To track usage, choose a meter, enter its reading manually or capture the display with the camera, then review the extracted number before saving. Meteredo calculates the units used since the previous entry. I kept confirmation in the camera workflow so users can correct a misread digit before it affects their usage history.",
+        "I published Meteredo on Google Play. The listing and screenshots show how the app records, stores and reviews readings."
+      ],
+      shots: [
+        ["03.webp", "Capture the digits on the meter display with the camera."],
+        ["04.webp", "Review the captured reading before saving it."],
+        ["05.webp", "Reopen a saved entry to see its reading details."]
+      ],
+      links: ["Google Play", "Website"]
+    }
   },
 
   {
-    id: "hairalize", n: "Hairalize", ft: true, plat: "private", form: "phone",
-    c: ["ai", "personal"], cat: "AI alopecia detection · Final year project", ac: "#EC4899",
+    id: "hairalize", n: "Hairalize", plat: "private", form: "phone",
+    c: ["ai", "personal"], cat: "AI alopecia detection · Final year project", ac: "var(--k)",
     alt: "Hairalize AI alopecia detection system: promotional banner showing AI scalp analysis with an alopecia risk level, doctor and patient portals and appointment booking",
     st: "Award winner, 2026", role: "Co-founder and development team member",
-    d: "AI-powered alopecia detection and stage classification for preliminary hair-loss screening, with patient and doctor portals and appointment booking.",
+    d: "Final-year team project for preliminary hair-loss screening, with scan reports and separate patient and doctor portals.",
     t: ["AI / image classification", "Mobile app", "Multilingual UI"],
     why: "Preliminary hair-loss screening is hard to reach for many people.",
     sol: "Hairalize classifies the stage of alopecia from an image and presents the result as a personalised report, so people can understand where they stand before seeing a doctor.",
     f: ["Image-based alopecia screening", "Severity stage classification", "Personalised reports and scan history", "Doctor appointment functionality", "Multilingual support"],
     l: [],
-    note: "A team project built with my KFUEIT classmates, including Ali Raza. I worked on the application development; I don’t claim the machine learning model as my own work. First position at KFUEIT Project Expo 2026."
+    note: "A team project built with my KFUEIT classmates, including Ali Raza. My contribution was application development.",
+    caseStudy: {
+      title: "Hairalize | Hair-Loss Screening App Case Study",
+      description: "Explore Hafiz Mubashir Sikander’s app development work on Hairalize, the preliminary hair-loss screening team project that won first place at KFUEIT.",
+      service: ["Mobile app development services", "#flutter-app-development"],
+      overview: [
+        "Our team built Hairalize at KFUEIT as a final-year project to make preliminary hair-loss screening easier to access. A patient submits a scalp image, reviews a report with the model’s estimated alopecia stage, and can revisit previous reports or book a doctor appointment.",
+        "I co-founded Hairalize with classmates, including Ali Raza, and worked on application development. The machine-learning model was part of the team project. The screenshots show the role selection screen, scan report history and appointment flow.",
+        "Our team won first position in the Social Sciences and Natural Sciences category at KFUEIT’s 2nd Industrial Open House, Career Fair & Project Exhibition 2026."
+      ],
+      shots: [
+        ["02.webp", "Choose the patient or doctor portal during account setup."],
+        ["08.webp", "Open the report history to revisit previous scalp scans."],
+        ["07.webp", "Review appointment status and available scheduling actions."]
+      ],
+      award: ["assets/award-project-expo.webp", 782, 522, "The Hairalize team with the first-position award cheque at the May 2026 KFUEIT exhibition."],
+      links: []
+    }
   },
 
   {
-    id: "shards", n: "Shards Of Light", ft: true, plat: "android", form: "wide",
-    c: ["games", "pro"], cat: "Unity 2D game · VirtueNetz", ac: "#F59E0B",
+    id: "shards", n: "Shards Of Light", plat: "android", form: "wide", unlisted: true,
+    c: ["games", "pro"], cat: "Unity 2D game · VirtueNetz", ac: "var(--a)",
     st: "Published on Google Play", role: "Game developer at VirtueNetz",
+    alt: "Shards Of Light promotional banner with Rubi and scenes from the 2D platformer",
     d: "Story-driven offline 2D platformer. Rubi, guardian of a magic crystal, travels frozen worlds to recover its shards.",
     t: ["Unity 6", "C#", "URP 2D", "Cinemachine", "Timeline", "AdMob"],
     why: "Rubi guards a crystal whose light keeps the world warm. When enemies shatter it, the world begins to fade.",
     sol: "Seven levels of touch-first platforming across frozen lands, ending in a final boss fight. It runs fully offline with local saves and no account.",
     f: ["Run, jump, climb ladders and swing on ropes", "Seven levels with three-star scoring", "Traps, moving platforms, box puzzles and varied enemies", "Multi-phase boss encounters", "Timeline and Cinemachine cutscenes", "Audio, settings and Android optimisation"],
     l: [["Google Play", "https://play.google.com/store/apps/details?id=com.virtuenetz.shardsoflight"], ["Website", "https://shards-of-light.vercel.app/"], ["GitHub", "https://github.com/hafiz-mubashir-sikander/shards-of-light"]],
-    note: "I did the gameplay programming, level implementation, UI and Android release, and generated about 30–40% of the assets. Some music and art is sourced externally."
+    note: "I did the gameplay programming, level implementation, UI and Android release, and generated about 30–40% of the assets. Some music and art is sourced externally.",
+    caseStudy: {
+      slug: "shards-of-light",
+      title: "Shards Of Light | Unity Platformer Work by Hafiz Mubashir Sikander",
+      description: "Hafiz Mubashir Sikander’s Unity gameplay, level implementation, UI and Android release work on the VirtueNetz platformer Shards Of Light.",
+      overview: [
+        "Shards Of Light is an offline Android platformer from VirtueNetz. It was built around touch-controlled platforming challenges as Rubi searches for the pieces of a shattered crystal.",
+        "At VirtueNetz I programmed the gameplay in Unity and C#, implemented the levels and UI, and handled the Android release. The screenshots show how the touch controls and level obstacles appear together during play.",
+        "The game shipped on Google Play as Shards of Light: The RUBI. You can try the Android release or visit the game site to see more of the levels and characters."
+      ],
+      shots: [
+        ["02.webp", "The on-screen controls alongside ladders and raised platforms."],
+        ["04.webp", "A darker level scene with suspended platforms and the same touch controls."]
+      ],
+      links: ["Google Play", "Website"]
+    }
   },
 
   {
-    id: "unitedceres", n: "United Ceres", ft: false, plat: "both", form: "phone",
-    c: ["mobile", "pro"], cat: "Mobile app · Client project", ac: "#10B981",
+    id: "unitedceres", n: "United Ceres", plat: "both", form: "phone",
+    c: ["mobile", "pro"], cat: "Mobile app · Client project", ac: "var(--g)",
     st: "Published on Android and iOS", role: "Solo Flutter developer at VirtueNetz",
     d: "Student app for United Ceres College with timetables, attendance, results, invoices and announcements.",
     t: ["Flutter", "Dart", "GetX", "Dio", "Socket.IO", "Firebase", "Secure Storage", "Local Auth"],
@@ -113,24 +161,14 @@ window.ALL_PROJECTS = [
   }
 ];
 
-/* Project visibility -----------------------------------------------------
-   ALL_PROJECTS above keeps every project (data, media in PM, links) intact.
-   Only the ids listed here are shown on the site. main.js reads window.P, so
-   the cards, case studies, filters, stats, footer list and skill tooltips all
-   follow this list.
-   To show a hidden project again, add its id here (order = display order is
-   the order in ALL_PROJECTS). Hidden ids: shards, unitedceres, technician, nkcc. */
-window.VISIBLE_PROJECT_IDS = ["meteredo", "hairalize"];
-window.P = window.ALL_PROJECTS.filter(p => window.VISIBLE_PROJECT_IDS.includes(p.id));
-
-/* Filter labels (keys match project categories) */
-window.F = [["all", "All"], ["mobile", "Mobile Apps"], ["games", "Games"], ["ai", "AI"], ["pro", "Professional"], ["personal", "Personal"]];
+/* Unlisted projects retain their case-study pages but stay out of the portfolio listings. */
+window.P = window.ALL_PROJECTS.filter(p => p.caseStudy && !p.unlisted);
 
 /* Skills: [category, [skills], note, icon] — only skills from the source data */
 window.SK = [
   ["Mobile", ["Flutter", "Dart", "GetX", "Riverpod", "BLoC", "REST APIs"], "Flutter apps shipped to Android and iOS", "smartphone"],
-  ["Games", ["Unity", "C#", "2D gameplay", "Cinemachine", "Timeline"], "Shards Of Light, released on Google Play", "gamepad"],
-  ["Backend & data", ["Firebase", "Firestore", "Firebase Auth", "Cloud Functions", "MySQL", "Cloudinary"], "Meteredo and VirtueNetz apps", "database"],
+  ["Games", ["Unity", "C#", "2D gameplay", "Cinemachine", "Timeline"], "Unity development and Android release", "gamepad"],
+  ["Backend & data", ["Firebase", "Firestore", "Firebase Auth", "Cloud Functions", "MySQL", "Cloudinary"], "Meteredo and VirtueNetz apps", "db"],
   ["Languages", ["Dart", "C#", "Java", "C++"], "From coursework and projects", "code"],
   ["Workflow", ["Git", "GitHub", "Android development"], "Version control and team delivery", "git"]
 ];
@@ -139,29 +177,29 @@ window.SK = [
 window.Q = [
   {
     n: "Muhammad Zubair", r: "Senior Mobile App Developer (Flutter & React Native)", rel: "Mentor at VirtueNetz · July-Nov 2026",
+    avatar: { file: "muhammad-zubair.png", zoom: 1.65, origin: "50% 0%" },
     t: ["I had the pleasure of working with Hafiz Mubashir at VirtueNetz. He is a dedicated Flutter Developer with strong problem-solving skills, a positive attitude, and a willingness to learn.",
       "His teamwork, commitment, and continuous improvement make him a valuable team member. I highly recommend him and wish him continued success in his career.",]
   },
   {
     n: "Amir Nazir", r: "Senior Mobile App Developer (Flutter & React Native)", rel: "Mentor at VirtueNetz · July-Nov 2026",
+    avatar: { file: "amir-nazir.png", zoom: 2.2, origin: "52% 0%" },
     t: ["I’ve had the pleasure of working with Hafiz Mubashir Sikandar at VirtueNetz and watching him grow from an intern into a skilled Flutter Developer.",
       "He is a dedicated professional who takes ownership of his work, demonstrates strong problem-solving skills, and approaches challenges with a positive attitude. His commitment to quality, willingness to learn, and collaborative spirit make him a valued team member.",
       "I’m confident he will continue to grow and would highly recommend him to any team looking for a responsible and motivated developer."]
   },
   {
     n: "Ali Raza", r: "IT Support & System Administration", rel: "Classmate and Hairalize teammate · Present",
+    avatar: { file: "ali-raza.png", zoom: 1.45, origin: "32% 6%" },
     t: ["I had the opportunity to work with Hafiz Mubashir throughout our university journey, especially as teammates on our Final Year Project, Hairalize.",
       "Mubashir played a key role in developing the application, showing strong app development skills and a practical approach to solving technical challenges. What I appreciated most was his sense of responsibility, problem-solving abilities, and willingness to support teammates whenever needed.",
       "His dedication to improving his skills and working on his own product also reflects his passion for development. I enjoyed working with him and would highly recommend him for opportunities in software and app development."]
   }
 ];
 
-/* Rotating hero roles */
-window.ROLES = ["Flutter Developer", "Mobile App Developer", "Game Developer", "Software Engineer", "Product Founder"];
-
 /* Project media ---------------------------------------------------------
    d    : folder in assets/projects/ (icon.png, thumb-600/900/1200.webp, shots/)
-   k    : screenshot shape (phone | tablet | wide) — sets the gallery tile height
+   k    : screenshot shape (phone | tablet | wide) — controls the case-study grid
    s    : screenshots as [file, width, height, caption]. Files are pre-sized, so
           add a new image to the folder, then add one line here.                */
 window.PM = {

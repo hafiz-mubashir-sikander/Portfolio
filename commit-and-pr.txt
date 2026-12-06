@@ -1,0 +1,37 @@
+Commit title
+feat(portfolio): add case studies and improve hiring flow
+
+Commit description
+Publish dedicated Meteredo and Hairalize case studies with crawlable links,
+page metadata, breadcrumbs, and sitemap entries. Add Services and How I
+work, and route hiring calls to action to Fiverr, phone, email, and LinkedIn.
+Refresh the portfolio themes, typography, recommendation photos, and hero
+interactions.
+
+Pull request title
+Refresh the portfolio with case studies, services, and hiring links
+
+Pull request description
+This update gives visitors a clearer path from reviewing the work to making
+contact while keeping the familiar homepage layout.
+
+Changes
+- Add standalone Meteredo and Hairalize case studies with descriptive
+  metadata, canonical URLs, and breadcrumbs. Include both pages in the
+  sitemap. Keep Shards Of Light available as an unlisted case study.
+- Add a Services grid and a four-step How I work section. Route Hire Me
+  links to Contact, where visitors can use Fiverr, a Pakistan click-to-call
+  number, email, or LinkedIn.
+- Apply Cobalt Paper and Ocean Blue themes with self-hosted Bricolage
+  Grotesque. Add recommendation photos, a looping hero typewriter, and
+  smoother card and pointer effects.
+
+Verification
+- Checked generated HTML with `node scripts/render-projects.cjs --check`.
+- Ran JavaScript syntax checks and `git diff --check`.
+- Tested direct case-study navigation, contact links, keyboard navigation,
+  and desktop and mobile layouts in both themes locally.
+
+Deployment
+After deployment, verify that both public case-study URLs return HTTP 200 on
+the custom domain and submit the updated sitemap in Google Search Console.
