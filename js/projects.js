@@ -45,6 +45,7 @@ window.ALL_PROJECTS = [
     note: "Android only for now. The app source is private.",
     caseStudy: {
       title: "Meteredo | Android Electricity Meter Tracker",
+      lastModified: "2026-12-06T20:11:19+05:00",
       description: "See how Hafiz Mubashir Sikander built Meteredo in Flutter to help households record electricity meter readings, track usage and organise bills.",
       service: ["Firebase and API integration services", "#firebase-api-integration"],
       overview: [
@@ -75,6 +76,7 @@ window.ALL_PROJECTS = [
     note: "A team project built with my KFUEIT classmates, including Ali Raza. My contribution was application development.",
     caseStudy: {
       title: "Hairalize | Hair-Loss Screening App Case Study",
+      lastModified: "2026-12-06T20:11:19+05:00",
       description: "Explore Hafiz Mubashir Sikander’s app development work on Hairalize, the preliminary hair-loss screening team project that won first place at KFUEIT.",
       service: ["Mobile app development services", "#flutter-app-development"],
       overview: [

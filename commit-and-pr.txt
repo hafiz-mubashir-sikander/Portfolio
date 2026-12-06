@@ -1,37 +1,32 @@
 Commit title
-feat(portfolio): add case studies and improve hiring flow
+feat(portfolio): add Coursera certification and improve SEO
 
 Commit description
-Publish dedicated Meteredo and Hairalize case studies with crawlable links,
-page metadata, breadcrumbs, and sitemap entries. Add Services and How I
-work, and route hiring calls to action to Fiverr, phone, email, and LinkedIn.
-Refresh the portfolio themes, typography, recommendation photos, and hero
-interactions.
+Add the Google course certificate preview and its Coursera verification link.
+Use full ISO 8601 timestamps in structured data and the sitemap, clarify
+decorative image alternatives, and add the Cloudflare canonical redirect rule.
 
 Pull request title
-Refresh the portfolio with case studies, services, and hiring links
+Add a Coursera certification and improve technical SEO
 
 Pull request description
-This update gives visitors a clearer path from reviewing the work to making
-contact while keeping the familiar homepage layout.
+Add a Certifications section for Google's Start Writing Prompts like a Pro
+course, with the original certificate preview and a Verify on Coursera link.
 
 Changes
-- Add standalone Meteredo and Hairalize case studies with descriptive
-  metadata, canonical URLs, and breadcrumbs. Include both pages in the
-  sitemap. Keep Shards Of Light available as an unlisted case study.
-- Add a Services grid and a four-step How I work section. Route Hire Me
-  links to Contact, where visitors can use Fiverr, a Pakistan click-to-call
-  number, email, or LinkedIn.
-- Apply Cobalt Paper and Ocean Blue themes with self-hosted Bricolage
-  Grotesque. Add recommendation photos, a looping hero typewriter, and
-  smoother card and pointer effects.
+- Add timezone-aware dateModified values to the homepage and public case
+  studies. Generate matching lastmod timestamps in the sitemap.
+- Add an HTTPS canonical to the custom 404 page and mark decorative project
+  icons and avatars as hidden from assistive technology.
+- Add a Cloudflare 301 rule for HTTP and www requests that preserves the
+  path and query string.
 
 Verification
-- Checked generated HTML with `node scripts/render-projects.cjs --check`.
-- Ran JavaScript syntax checks and `git diff --check`.
-- Tested direct case-study navigation, contact links, keyboard navigation,
-  and desktop and mobile layouts in both themes locally.
+- Checked generated output, JavaScript syntax, and `git diff --check`.
+- Verified canonicals, JSON-LD, sitemap entries, robots.txt, and the 404
+  response locally.
+- Verified the certificate image and Coursera URL on desktop and mobile.
 
 Deployment
-After deployment, verify that both public case-study URLs return HTTP 200 on
-the custom domain and submit the updated sitemap in Google Search Console.
+The 301 rule requires activation in Cloudflare. After publishing, verify the
+redirects on the live domain and rerun URL Inspection in Search Console.
