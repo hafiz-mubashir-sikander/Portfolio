@@ -27,7 +27,7 @@ function preview(project, className, sizes, lazy, prefix = "") {
 }
 
 function card(project) {
-  const icon = image(data.PM[project.id].d + "icon.png", 44, 44, "", ' class="picon" loading="lazy" decoding="async"');
+  const icon = image(data.PM[project.id].d + "icon.png", 44, 44, "", ' class="picon" aria-hidden="true" loading="lazy" decoding="async"');
   const desktopSizes = data.P.length === 2 ? "(min-width:1196px) 560px, (min-width:960px) 48vw" : "(min-width:1196px) 367px, (min-width:960px) 31vw";
   return `          <article class="card fcard travel glow spot tilt shine" id="project-${project.id}" style="--ac:${project.ac};--tc:${project.ac}">
             <div class="fprev">${preview(project, "pmedia", desktopSizes + ", (min-width:760px) 46vw, 100vw", true)}</div>
@@ -69,6 +69,7 @@ function casePage(project, themeIcons) {
     url,
     name: study.title,
     description: study.description,
+    ...(study.lastModified && { dateModified: study.lastModified }),
     inLanguage: "en",
     isPartOf: { "@id": origin + "/#website" },
     author: { "@id": origin + "/#person" },
@@ -251,9 +252,13 @@ for (const project of data.ALL_PROJECTS.filter(project => project.caseStudy)) {
   output(`.${route(project)}index.html`, casePage(project, themeIcons));
 }
 
-const sitemapRoutes = ["/", ...data.P.map(route)];
+const profileMarkup = home.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/);
+const profile = JSON.parse(profileMarkup[1])["@graph"].find(item => item["@type"] === "ProfilePage");
+const sitemapEntries = [["/", profile.dateModified], ...data.P.map(project => [route(project), project.caseStudy.lastModified])];
 output("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapRoutes.map(url => `  <url><loc>${origin}${url}</loc></url>`).join("\n")}
+${sitemapEntries.map(([url, lastmod]) => `  <url>
+    <loc>${origin}${url}</loc>${lastmod ? `\n    <lastmod>${html(lastmod)}</lastmod>` : ""}
+  </url>`).join("\n")}
 </urlset>
 `);

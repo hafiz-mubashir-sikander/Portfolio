@@ -1,0 +1,16 @@
+{
+  "ref": "redirect_to_canonical_https",
+  "description": "Redirect portfolio HTTP and www traffic to canonical HTTPS",
+  "expression": "(http.host eq \"www.mubashirsikander.com\") or (http.host eq \"mubashirsikander.com\" and not ssl)",
+  "action": "redirect",
+  "action_parameters": {
+    "from_value": {
+      "target_url": {
+        "expression": "concat(\"https://mubashirsikander.com\", http.request.uri.path)"
+      },
+      "status_code": 301,
+      "preserve_query_string": true
+    }
+  },
+  "enabled": true
+}

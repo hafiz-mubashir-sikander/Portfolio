@@ -35,7 +35,7 @@
   function tech(name, size = 22, idx = 0) {
     const path = TECH[name], col = PALETTE[idx % PALETTE.length];
     const ch = esc(name.replace(/[^A-Za-z0-9#+]/g, "").slice(0, 2));
-    const img = path ? `<img src="${DV + path}.svg" alt="" loading="lazy" decoding="async" ${name === "Unity" || name === "GitHub" ? 'class="mono-logo"' : ""} onload="this.classList.add('ok');this.parentNode.classList.add('ok')" onerror="this.remove()">` : "";
+    const img = path ? `<img src="${DV + path}.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" ${name === "Unity" || name === "GitHub" ? 'class="mono-logo"' : ""} onload="this.classList.add('ok');this.parentNode.classList.add('ok')" onerror="this.remove()">` : "";
     return `<span class="ti" style="--sz:${size}px;--tc:${col}" aria-hidden="true">${ch}${img}</span>`;
   }
 
@@ -127,7 +127,7 @@
     const track = $("#rtrack"), view = $("#rview"), dots = $("#rdots"); let i = 0;
     const ini = n => n.split(" ").map(w => w[0]).slice(0, 2).join("");
     const avatar = ({ n, avatar: photo }) => {
-      const image = photo ? `<img src="assets/recommendations/${esc(photo.file)}" alt="" width="40" height="40" loading="lazy" decoding="async" style="--avatar-zoom:${photo.zoom};--avatar-origin:${photo.origin}" onerror="this.remove()">` : "";
+      const image = photo ? `<img src="assets/recommendations/${esc(photo.file)}" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async" style="--avatar-zoom:${photo.zoom};--avatar-origin:${photo.origin}" onerror="this.remove()">` : "";
       return `<span class="av" aria-hidden="true">${esc(ini(n))}${image}</span>`;
     };
     track.innerHTML = Q.map((q, k) => `<div class="rslide" role="group" aria-roledescription="slide" aria-label="${k + 1} of ${Q.length}" ${k ? 'aria-hidden="true"' : ""}>
