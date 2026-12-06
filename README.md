@@ -1,44 +1,50 @@
 # Hafiz Mubashir Sikander – Portfolio
 
-A static, build-free portfolio: plain HTML, CSS and JavaScript. No frameworks.
+A static portfolio built with plain HTML, CSS and JavaScript. The published HTML is checked into the repository and can be hosted directly. Node.js regenerates the project and contact markup after a configuration or content edit.
 
 ## Structure
 - `index.html` – markup, SVG icon sprite, SEO and structured data
 - `css/styles.css` – design tokens (spacing, type, radii, colour, light/dark) and components
-- `css/animations.css` – motion system (reveals, travelling borders, shimmer, orbit, reduced-motion)
-- `js/projects.js` – **all content data**: projects `P`, skills `SK`, recommendations `Q`, filters `F`, roles, contact config
-- `js/main.js` – behaviour (nav, theme, filters, case-study dialog, carousel, form, footer)
+- `css/animations.css` – reveals, travelling borders, shimmer and reduced motion
+- `js/projects.js` – project facts, case-study copy, screenshot metadata, recommendations and contact settings
+- `js/main.js` – homepage navigation, carousel, form and other interactions
+- `js/theme.js` – shared theme switcher and saved preference
+- `scripts/render-projects.cjs` – updates selected work, contact links, project HTML and the sitemap
+- `projects/*/index.html` – public case studies, with content and links present in the HTML
 - `assets/profile-photo.webp` – profile photo
 - `assets/projects/` – per-project thumbnails, icons and screenshots
 
 ## Run locally
-Open `index.html`, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
+Run `python -m http.server 8000` from the repository root and visit http://localhost:8000. Use the server to test directory URLs such as `/projects/meteredo/` and to check missing routes.
 
-## Deploy (free)
-- **Netlify:** drag this folder onto https://app.netlify.com/drop
-- **Vercel:** `npx vercel` in this folder
-- **GitHub Pages:** push to a repo, then Settings > Pages > deploy from the main branch
+After editing project data or contact links, run `node scripts/render-projects.cjs` and commit the resulting HTML and sitemap. Run `node scripts/render-projects.cjs --check` to detect generated output that is out of date.
+
+## Hosting
+
+Publish the checked-in static site from the repository root. GitHub Pages publishes the `main` branch for this repository. The custom domain is served through Cloudflare. On the custom-domain host, keep directory index serving enabled and use a genuine HTTP 404 for unmatched paths. The root `404.html` is available for hosts that serve custom error pages. Check the custom-domain routes after publishing.
 
 ## Things to configure (top of `js/projects.js`)
-1. `FORM_ENDPOINT` – paste your Formspree URL. While empty, the form never claims success and points visitors to LinkedIn.
-2. `CONTACT_EMAIL` – optional public email. While empty, all "copy email" actions are hidden.
-3. **Profile photo** – `assets/profile-photo.webp` is a clean 720×720 square crop. To change it, replace that file (square, 600×600 or larger).
+1. `CONTACT_EMAIL` – public address used by the contact and footer email links. Set up the mailbox or forwarding with your email provider.
+   `CONTACT_PHONE` sets the call button. Include the country code.
+2. `LINKS.fiverr` – exact public Fiverr URL. Both Fiverr links are omitted until this value is set and the HTML is regenerated.
+3. `FORM_ENDPOINT` – optional Formspree URL. The form appears only when this value is set. Configure the recipient in the provider’s dashboard.
+4. **Profile photo** – `assets/profile-photo.webp` is a 720×720 square crop. To change it, replace that file with a square image at least 600×600.
 
 ## Content notes
-- Statistics, filter counts, footer links and "used in" skill tooltips are all derived from the data arrays. Add a project to `P` and everything updates.
+- Projects with a `caseStudy` object get a page and appear under Selected projects. Set `unlisted: true` to keep a case study accessible by direct URL, mark it `noindex`, and omit it from the homepage and sitemap.
 - **Project images** live in `assets/projects/<id>/`: `icon.png` (transparent corners), `thumb-600/900/1200.webp` (2:1, used with `srcset` so cards stay sharp on every screen) and `shots/` (case-study gallery). They are wired up by the `window.PM` map at the bottom of `js/projects.js`.
 - **Add or replace a screenshot:** drop the file in `assets/projects/<id>/shots/` (WebP, at least 2x the on-screen size) and add/edit one `[file, width, height, caption]` row in `PM`.
-- **New project:** add it to `P`, add a matching `PM` entry, and export a 2:1 thumbnail (1200x600 plus 900 and 600 wide) and a square icon. A project without a `PM` entry falls back to the letter tile.
-- Technology icons load from the Devicon CDN (pinned version); each tile falls back to a monogram if offline.
-- Fonts (Inter, Space Grotesk) load from Google Fonts with `display=swap`.
+- **New project:** add it to `ALL_PROJECTS`, add a matching `PM` entry, and export a 2:1 thumbnail (1200×600 plus 900 and 600 wide) and a square icon. Then run the render command above.
+- Bricolage Grotesque is self-hosted from `@fontsource-variable/bricolage-grotesque` 5.3.0. The variable Latin WOFF2 and its SIL Open Font License are in `assets/fonts/`.
 
 ## SEO and project visibility
-- `sitemap.xml` and `robots.txt` live in the root (served at `/sitemap.xml` and `/robots.txt`). Update the `<lastmod>` date in `sitemap.xml` when the page content changes.
-- Canonical URL, Open Graph, Twitter Card and JSON-LD are in the `<head>` of `index.html`, all using `https://mubashirsikander.com/`.
-- **Which projects are shown:** `window.VISIBLE_PROJECT_IDS` in `js/projects.js`. `ALL_PROJECTS` keeps every project; `window.P` (what the site renders) is the filtered list. To show a hidden project again, add its id (`shards`, `unitedceres`, `technician`, `nkcc`) to that list.
+- `sitemap.xml` lists the homepage and public case studies. `robots.txt` points to it on the custom domain.
+- Every public HTML page includes a canonical URL, Open Graph and Twitter Card metadata, and JSON-LD in the document head. The homepage uses the profile preview image and the projects use their own thumbnails.
+- After deploying, check that the two public case studies return HTTP 200 on `https://mubashirsikander.com` and that the live sitemap lists them. Submit the sitemap and use URL Inspection for the homepage and case studies in Google Search Console.
+- The canonical host is `https://mubashirsikander.com`. If HTTP or `www` variants still serve copies, configure permanent redirects at the hosting or Cloudflare layer to the canonical host, preserving the path and query string.
 
 ## Social preview, structured data and analytics
 - **Social card:** `assets/social-preview.jpg` (1200x630) is used for Open Graph and Twitter `summary_large_image`. Replace the file, keeping the name and size, to change it.
 - **Structured data:** JSON-LD in `index.html` holds `WebSite`, `ProfilePage` and `Person`. `dateModified` is deliberately not set on the `ProfilePage`: this is a build-free site with no reliable automatic timestamp, and a hand-edited date goes stale. If you add one later, it must be a full ISO 8601 date-time with timezone, e.g. `2026-12-06T14:30:00+05:00`, and match the real change.
-- **Sitemap:** set `<lastmod>` in `sitemap.xml` to the date you actually deploy content changes (date-only is valid there).
+- **Sitemap:** the generator omits optional `<lastmod>` values. If you extend it to emit dates, use the date of each page’s last meaningful content change.
 - **Google Analytics 4 (not installed):** no Measurement ID exists yet, so no tracking script is included. When you have a real ID (`G-XXXXXXXXXX`), paste Google's tag snippet into the `<head>` of `index.html`, just above `<link rel="stylesheet" href="css/styles.css">`. Mention analytics in a privacy note if you serve visitors in regions that require consent.

@@ -7,37 +7,24 @@
 
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes ang{to{--ang:360deg}}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes dlg{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes shine{0%{transform:translateX(-110%)}55%,100%{transform:translateX(110%)}}
+
 @keyframes ping{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(3);opacity:0}}
-@keyframes blink{50%{opacity:0}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes breathe{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
 @keyframes gridmove{to{transform:translate(56px,56px)}}
 @keyframes orbit{from{transform:rotate(var(--o0,0deg)) translateX(var(--rx,176px)) rotate(calc(var(--o0,0deg) * -1))}to{transform:rotate(calc(var(--o0,0deg) + 360deg)) translateX(var(--rx,176px)) rotate(calc((var(--o0,0deg) + 360deg) * -1))}}
 @keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.8}100%{transform:translateY(-120px) scale(1);opacity:0}}
-@keyframes shine{0%{transform:translateX(-120%) skewX(-20deg)}55%,100%{transform:translateX(220%) skewX(-20deg)}}
-@keyframes chr{from{transform:translateY(105%)}to{transform:none}}
 @keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes blurin{from{opacity:0;filter:blur(10px);transform:scale(.96)}to{opacity:1;filter:none;transform:none}}
 
 /* ---- viewport reveals (class "js" is set in <head>) ---- */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity var(--t-reveal) var(--ease),transform var(--t-reveal) var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
-.js .rv.in{opacity:1;transform:none}
-.js .rv.left{transform:translateX(-22px)}.js .rv.right{transform:translateX(22px)}
-.js .rv.scale{transform:scale(.95)}
-.js .rv.blur{filter:blur(8px)}.js .rv.blur.in{filter:none}
-.js .rv.left.in,.js .rv.right.in,.js .rv.scale.in{transform:none}
-/* tilted cards: once revealed the transform belongs to the tilt */
-.js .rv.tilt.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity var(--t-reveal) var(--ease),transform 140ms linear}
+.js .rv.in,.js .rv:focus-within{opacity:1;transform:none}
 
-/* ---- hero entrance (staggered, 600–1000ms) ---- */
+.js .rv.right{transform:translateX(22px)}
+.js .rv.right.in,.js .rv.right:focus-within{transform:none}
 .js .h-in{opacity:0;animation:fadeup 700ms var(--ease) forwards;animation-delay:calc(var(--d,0) * 1ms)}
-.js .stage{opacity:0;animation:blurin 900ms var(--ease) 250ms forwards}
-.hero h1 .ch{transform:translateY(105%);animation:chr 700ms var(--ease) forwards;animation-delay:calc(180ms + var(--c,0) * 28ms)}
-.hero h1 .gw{display:inline-block;transform:translateY(105%);animation:chr 800ms var(--ease) 560ms forwards}
-.caret{animation:blink 1s steps(1) infinite}
-@media (scripting:none){.hero h1 .ch,.hero h1 .gw{transform:none;animation:none}}
+.js .stage{opacity:0;animation:fadeup 700ms var(--ease) 250ms forwards}
 
 /* ---- status dot ---- */
 .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 2.2s ease-out infinite}
@@ -61,14 +48,23 @@
 .travel.glow:hover{box-shadow:var(--shadow-lg),0 0 36px -12px var(--tc,var(--ac,var(--p)))}
 .btn.travel::before{opacity:.9;animation-duration:5s;border-radius:inherit}
 
-/* ---- shimmer (hover or occasional) ---- */
-.shine::after{content:"";position:absolute;inset:-2px;z-index:1;pointer-events:none;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-120%) skewX(-20deg)}
-.btn.shine:hover::after,.card.shine:hover::after{animation:shine 900ms var(--ease)}
+/* ---- button shimmer and project card sweep ---- */
+.btn.shine::after,.fcard.shine::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transform:translateX(-110%)}
+.btn.shine::after{background:linear-gradient(110deg,transparent 35%,color-mix(in srgb,var(--on-p) 12%,transparent) 50%,transparent 65%)}
 .btn.pri.shine::after{animation:shine 5.5s ease-in-out 2s infinite}
-.btn.pri.shine:hover::after{animation:shine 900ms var(--ease)}
-
-/* ---- project card filter transition ---- */
-.pc.out{opacity:0;transform:scale(.96);transition:opacity 150ms,transform 150ms}
+.btn.shine:hover::after{animation:shine 900ms var(--ease)}
+.fcard.shine::after{
+  background:linear-gradient(110deg,transparent 30%,color-mix(in srgb,var(--p) 14%,transparent) 50%,transparent 70%);
+  opacity:0;
+  transition:opacity 160ms ease-out,transform 0s 160ms;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .fcard.shine:hover::after{
+    opacity:1;
+    transform:translateX(110%);
+    transition:transform 920ms ease-in-out;
+  }
+}
 
 /* ---- off-screen pause (class toggled by IntersectionObserver) ---- */
 .off,.off::before,.off::after,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
@@ -76,9 +72,7 @@
 /* ---- reduced motion: no loops, no travel, instant reveals ---- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-  .js .rv,.js .h-in,.js .stage{opacity:1!important;transform:none!important;filter:none!important}
-  .hero h1 .ch,.hero h1 .gw{transform:none!important}
+  .js .rv,.js .stage,.js .h-in{opacity:1!important;transform:none!important}
   .particles,.hero-grid{display:none}
-  .orb{animation:none!important;transform:rotate(var(--o0,0deg)) translateX(var(--rx,176px)) rotate(calc(var(--o0,0deg) * -1))}
 }
 html.reduce *,html.reduce *::before,html.reduce *::after{animation:none!important}
