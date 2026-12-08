@@ -2,10 +2,9 @@
   "use strict";
   const root = document.documentElement;
   const system = matchMedia("(prefers-color-scheme: dark)");
-  const color = document.querySelector('meta[name="theme-color"]');
+  const colors = document.querySelectorAll('meta[name="theme-color"]');
   let animation;
 
-  root.classList.add("js");
   try {
     const saved = localStorage.getItem("th");
     if (saved === "light" || saved === "dark") root.dataset.theme = saved;
@@ -13,8 +12,8 @@
 
   const theme = () => root.dataset.theme || (system.matches ? "dark" : "light");
   const updateColor = () => {
-    color.content = getComputedStyle(root).backgroundColor;
-    color.removeAttribute("media");
+    const background = getComputedStyle(root).backgroundColor;
+    colors.forEach(color => { color.content = background; });
   };
   updateColor();
   system.addEventListener("change", updateColor);

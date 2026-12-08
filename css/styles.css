@@ -376,6 +376,8 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--k)}
 .rviewport{overflow:hidden;touch-action:pan-y}
 .rtrack{display:flex;transition:transform var(--t-reveal) var(--ease)}
 .rslide{flex:0 0 100%;min-width:0;padding-right:1px}
+:root:not(.js) .rec-ctl{display:none}
+:root:not(.js) .rtrack{display:grid;gap:var(--s3)}
 .rcard{display:flex;flex-direction:column;gap:var(--s4);height:100%}
 .rcard blockquote{margin:0;display:grid;gap:var(--s3);color:var(--tx);opacity:.92}
 .rcard blockquote p{font-size:var(--fs-body)}
