@@ -1,6 +1,6 @@
 /* ==========================================================================
    Portfolio data — single source of truth.
-   Run node scripts/render-projects.cjs after editing project or contact links.
+   Run node scripts/render-projects.cjs after editing portfolio content.
    ========================================================================== */
 
 /* Contact configuration ---------------------------------------------------
@@ -13,14 +13,15 @@ window.CONTACT_EMAIL = "hello@mubashirsikander.com";
 window.CONTACT_PHONE = "+92 3252268373";
 
 window.LINKS = {
-  linkedin: "https://www.linkedin.com/in/hafiz-mubashir-sikander/",
+  linkedin: "https://linkedin.com/in/hafiz-mubashir-sikander",
   github: "https://github.com/hafiz-mubashir-sikander",
-  fiverr: "https://www.fiverr.com/users/hf_mubashir"
+  fiverr: "https://www.fiverr.com/hf_mubashir/develop-a-full-stack-mobile-app-for-android-and-ios"
 };
 
 /* Facts used for calculated values (verified from LinkedIn) */
 window.FACTS = {
   careerStart: [2025, 4],          // Apr 2025 — Flutter internship at VirtueNetz
+  awards: 2,                      // Both awards appear in the recognition section
   location: "Rahim Yar Khan, Punjab, Pakistan",
   timeZone: "Asia/Karachi",
   connections: "500+"
@@ -41,11 +42,19 @@ window.ALL_PROJECTS = [
     why: "Electricity bills arrive late and say little about when or how power was used. Notebooks and spreadsheets get lost, households with several meters have no single view, and family members have no shared tool.",
     sol: "Meteredo lets you record readings on demand, calculates units used since the last entry, and keeps every meter, reading and bill in one cloud-synced place. A camera can read the meter digits with AI, and you always confirm the value before it is saved.",
     f: ["Multiple meters per account, with photos and billing details", "Manual or AI-assisted camera readings, reviewed before saving", "Bill records with due date, payment status and photos", "Family groups joined by invite code, synced in real time", "Google sign-in, email login and biometric unlock", "Push notifications; English and Roman Urdu"],
-    l: [["Google Play", "https://play.google.com/store/apps/details?id=com.meteredo.app"], ["Website", "https://meteredo-app.web.app"], ["Intro video", "https://youtu.be/3_w6V1lkulQ"], ["Privacy policy", "https://meteredo-app.web.app/privacy-policy.html"], ["GitHub docs", "https://github.com/hafiz-mubashir-sikander/meteredo-app"]],
+    l: [["Google Play", "https://play.google.com/store/apps/details?id=com.meteredo.app"], ["Website", "https://meteredo-app.web.app/"], ["Intro video", "https://youtu.be/3_w6V1lkulQ"], ["Privacy policy", "https://meteredo-app.web.app/privacy-policy.html"], ["GitHub docs", "https://github.com/hafiz-mubashir-sikander/meteredo-app"]],
     note: "Android only for now. The app source is private.",
     caseStudy: {
       title: "Meteredo | Android Electricity Meter Tracker",
       lastModified: "2026-12-06T20:11:19+05:00",
+      about: {
+        "@type": "SoftwareApplication",
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Android",
+        websiteLink: "Website",
+        installLink: "Google Play",
+        personRole: "creator"
+      },
       description: "See how Hafiz Mubashir Sikander built Meteredo in Flutter to help households record electricity meter readings, track usage and organise bills.",
       service: ["Firebase and API integration services", "#firebase-api-integration"],
       overview: [
@@ -77,6 +86,11 @@ window.ALL_PROJECTS = [
     caseStudy: {
       title: "Hairalize | Hair-Loss Screening App Case Study",
       lastModified: "2026-12-06T20:11:19+05:00",
+      about: {
+        "@type": "CreativeWork",
+        genre: "Final-year team project",
+        personRole: "contributor"
+      },
       description: "Explore Hafiz Mubashir Sikander’s app development work on Hairalize, the preliminary hair-loss screening team project that won first place at KFUEIT.",
       service: ["Mobile app development services", "#flutter-app-development"],
       overview: [
