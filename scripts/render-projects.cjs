@@ -343,6 +343,7 @@ const settings = {
   projectCounts: {
     all: data.P.length,
     mobile: data.P.filter(project => project.c.includes("mobile")).length,
+    web: data.P.filter(project => project.c.includes("web")).length,
     games: data.P.filter(project => project.c.includes("games")).length
   },
   formEndpoint: data.FORM_ENDPOINT

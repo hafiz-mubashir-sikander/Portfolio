@@ -66,6 +66,7 @@
     const S = [
       [projectCounts.all, "", "Projects in this portfolio", "var(--p)"],
       [projectCounts.mobile, "", "Mobile apps", "var(--c)"],
+      [projectCounts.web, "", projectCounts.web === 1 ? "Web app" : "Web apps", "var(--a)"],
       [projectCounts.games, "", "Games", "var(--a)"],
       [yrs, "+", "Years at VirtueNetz", "var(--g)"],
       [awards, "", "Awards in 2026", "var(--k)"]
