@@ -17,6 +17,7 @@ PERSON = ORIGIN + "/#person"
 PROJECTS = {
     "/projects/meteredo/": ("SoftwareApplication", "Meteredo", "creator"),
     "/projects/hairalize/": ("CreativeWork", "Hairalize", "contributor"),
+    "/projects/ufs/": ("WebApplication", "UFS", "creator"),
 }
 UNLISTED = "/projects/shards-of-light/"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"

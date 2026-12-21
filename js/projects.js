@@ -28,9 +28,9 @@ window.FACTS = {
 };
 
 /* Projects ---------------------------------------------------------------
-   c   : categories (mobile | games | ai | pro | personal)
+   c   : categories (mobile | web | games | ai | pro | personal)
    l   : links as [label, url]
-   plat: "android" | "ios" | "both" | "private" — drives the "live on stores" stat */
+   plat: "android" | "ios" | "both" | "web" | "private" — drives the "live on stores" stat */
 window.ALL_PROJECTS = [
   {
     id: "meteredo", n: "Meteredo", plat: "android", form: "phone",
@@ -73,7 +73,7 @@ window.ALL_PROJECTS = [
 
   {
     id: "hairalize", n: "Hairalize", plat: "private", form: "phone",
-    c: ["ai", "personal"], cat: "AI alopecia detection · Final year project", ac: "var(--k)",
+    c: ["mobile", "ai", "personal"], cat: "AI alopecia detection · Final year project", ac: "var(--k)",
     alt: "Hairalize AI alopecia detection system: promotional banner showing AI scalp analysis with an alopecia risk level, doctor and patient portals and appointment booking",
     st: "Award winner, 2026", role: "Co-founder and development team member",
     d: "Final-year team project for preliminary hair-loss screening, with scan reports and separate patient and doctor portals.",
@@ -105,6 +105,41 @@ window.ALL_PROJECTS = [
       ],
       award: ["assets/award-project-expo.webp", 782, 522, "The Hairalize team with the first-position award cheque at the May 2026 KFUEIT exhibition."],
       links: []
+    }
+  },
+
+  {
+    id: "ufs", n: "UFS", plat: "web", form: "wide",
+    c: ["web"], cat: "Wholesale laptops · Web app", ac: "var(--a)",
+    alt: "UFS Wholesale Laptops storefront displayed on a laptop, with the tagline Browse. Compare. Get a quote.",
+    st: "Live website", role: "Designer and full-stack developer",
+    d: "Wholesale buyers can check stock, compare up to three laptops side by side and request a quote for a specific model on WhatsApp.",
+    t: ["JavaScript", "Firestore", "Cloudflare Pages", "Firebase Auth", "Cloudinary", "Node.js"],
+    l: [["Website", "https://ufs.mubashirsikander.com/"], ["GitHub", "https://github.com/hafiz-mubashir-sikander/ufs-website"]],
+    caseStudy: {
+      title: "UFS Wholesale Laptops | Web Development Case Study",
+      lastModified: "2026-12-21",
+      about: {
+        "@type": "WebApplication",
+        applicationCategory: "ShoppingApplication",
+        websiteLink: "Website",
+        personRole: "creator"
+      },
+      description: "How Hafiz Mubashir Sikander built the UFS wholesale laptop catalogue, a side-by-side comparison tool and an inventory dashboard for staff.",
+      service: ["Firebase and API integration services", "#firebase-api-integration"],
+      overview: [
+        "In the UFS catalogue, two Dell laptops had the same price and processor generation. One had 8 GB of RAM and the other had 16 GB. I designed a price board so buyers could spot that difference without opening each listing.",
+        "Buyers can switch between the photo gallery and the price board without losing their filters. I built the comparison table from the specifications of all the selected models. When a listing leaves out a detail, a dash keeps the other values in the right row.",
+        "I also built a dashboard where staff can publish listings, update quantities and preview stock imports. Firestore checks the version of each listing before saving so one person’s edits can’t silently overwrite another’s.",
+        "The GitHub repository documents the design and architecture. The application source is private."
+      ],
+      shots: [
+        ["gallery.webp", "Filter the gallery to show only laptops in stock."],
+        ["price-board.webp", "Switch to the price board to scan memory, storage and prices for the same results."],
+        ["comparison.webp", "Compare three Dell Latitude models side by side."],
+        ["product.webp", "Review photos and stock, then ask the seller about bulk pricing on WhatsApp."]
+      ],
+      links: ["Website", "GitHub"]
     }
   },
 
@@ -219,6 +254,14 @@ window.Q = [
    s    : screenshots as [file, width, height, caption]. Files are pre-sized, so
           add a new image to the folder, then add one line here.                */
 window.PM = {
+  ufs: {
+    d: "assets/projects/ufs/", k: "wide", s: [
+      ["gallery.webp", 1440, 1090, "UFS gallery filtered to three available laptops"],
+      ["price-board.webp", 1440, 1090, "Price board showing the Latitude 3520 and 5320 at the same price with 8 GB and 16 GB of RAM respectively"],
+      ["comparison.webp", 1440, 1090, "Comparison table for the Dell Latitude 3520, 5320 and 7310"],
+      ["product.webp", 1440, 820, "Dell Latitude 3520 listing with photos, stock quantity and WhatsApp contact button"]
+    ]
+  },
   hairalize: {
     d: "assets/projects/hairalize/", k: "phone", s: [
       ["01.webp", 426, 900, "Sign in"],
